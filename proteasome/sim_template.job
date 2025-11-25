@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#SBATCH -J 20S_sim
+#SBATCH --partition=scavenger-gpu
+#SBATCH --gres=gpu:1
+#SBATCH -c 4
+#SBATCH --mem=16G
+#SBATCH -t 02:00:00
+#SBATCH -o logs/%x.%j.out
+#SBATCH -e logs/%x.%j.err
+#SBATCH --chdir=/work/ngs11/562/leopard20s
+
+set -euo pipefail
+source /work/ngs11/562/miniconda3/etc/profile.d/conda.sh
+conda activate leopard
+export TMPDIR=/work/ngs11/562/leopard20s/tmp
+mkdir -p "$TMPDIR"
+
+# Get 1RYP
+if [ ! -s data/1RYP.pdb ]; then
+  curl -L -o data/1RYP.pdb https://files.rcsb.org/download/1RYP.pdb
+fi
+
+# Simulate 384^3 at 1.059 Å/px, no B-factor scaling, heavy atoms only
+python - <<'PY'
+from ttsim3d.models import Simulator, SimulatorConfig
+PIX=1.059
+BOX=(384,384,384)
+sim = Simulator(
+    pdb_filepath="data/1RYP.pdb",
+    pixel_spacing=PIX,
+    volume_shape=BOX,
+    additional_b_factor=0.0,
+    b_factor_scaling=0.0,
+    include_hydrogens=False,
+    simulator_config=SimulatorConfig(upsampling=-1)
+)
+sim.export_to_mrc("data/20S_1RYP_1p059A_384.mrc", device="cuda:0")
+print("Wrote data/20S_1RYP_1p059A_384.mrc")
+PY

@@ -1,0 +1,47 @@
+
+template_volume_path: /work/ngs11/562/leopard20s/data/20S_1RYP_1p059A_384.mrc
+micrograph_path:      ${MICRO}
+
+match_template_result:
+  allow_file_overwrite: true
+  mip_path:                  /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_mip.mrc
+  scaled_mip_path:           /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_mip_scaled.mrc
+  orientation_psi_path:      /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_orient_psi.mrc
+  orientation_theta_path:    /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_orient_theta.mrc
+  orientation_phi_path:      /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_orient_phi.mrc
+  relative_defocus_path:     /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_rel_defocus.mrc
+  correlation_average_path:  /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_corr_avg.mrc
+  correlation_variance_path: /work/ngs11/562/leopard20s/${OUTDIR}/${STEM}_corr_var.mrc
+
+optics_group:
+  label: ${STEM}
+  voltage: 300.0
+  pixel_size: 1.059
+  defocus_u: 5200.0
+  defocus_v: 4950.0
+  astigmatism_angle: 25.0
+  spherical_aberration: 2.7
+  amplitude_contrast_ratio: 0.07
+  ctf_B_factor: 0.0
+
+defocus_search_config:
+  enabled: true
+  defocus_min: -1200.0
+  defocus_max:  1200.0
+  defocus_step: 200.0
+
+orientation_search_config:
+  base_grid_method: uniform
+  psi_step:   1.5
+  theta_step: 2.5
+
+preprocessing_filters:
+  whitening_filter:
+    enabled: true
+    do_power_spectrum: true
+    max_freq: 0.35
+    num_freq_bins: null
+
+computational_config:
+  gpu_ids: [0]
+  num_cpus: 8

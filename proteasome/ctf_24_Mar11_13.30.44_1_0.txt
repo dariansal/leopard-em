@@ -1,0 +1,6 @@
+# Output from CTFFind version 4.1.10, run on 2025-11-21 15:26:40
+# Input file: /work/ngs11/562/leopard20s/new/Micrographs/24_Mar11_13.30.44_1_0.mrc ; Number of micrographs: 1
+# Pixel size: 1.059 Angstroms ; acceleration voltage: 300.0 keV ; spherical aberration: 2.70 mm ; amplitude contrast: 0.07
+# Box size: 512 pixels ; min. res.: 30.0 Angstroms ; max. res.: 8.0 Angstroms ; min. def.: 3000.0 um; max. def. 15000.0 um
+# Columns: #1 - micrograph number; #2 - defocus 1 [Angstroms]; #3 - defocus 2; #4 - azimuth of astigmatism; #5 - additional phase shift [radians]; #6 - cross correlation; #7 - spacing (in Angstroms) up to which CTF rings were fit successfully
+1.000000 5118.166992 4922.463379 30.902778 0.000000 0.050279 718.002014

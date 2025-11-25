@@ -1,0 +1,39 @@
+particle_stack:
+  df_path: 60S-1orig.csv
+  extracted_box_size: [528, 528]
+  original_template_size: [512, 512]
+pixel_size_coarse_search:
+  enabled: true
+  pixel_size_min: -0.05
+  pixel_size_max: 0.05
+  pixel_size_step: 0.01
+pixel_size_fine_search:
+  enabled: true
+  pixel_size_min: -0.008
+  pixel_size_max: 0.008
+  pixel_size_step: 0.001
+preprocessing_filters:
+  whitening_filter:
+    do_power_spectrum: true
+    enabled: true
+    max_freq: 1.0
+    num_freq_bins: null
+computational_config:
+  gpu_ids: 0
+  num_cpus: 2
+simulator:
+  simulator_config:
+    voltage: 300.0
+    apply_dose_weighting: true
+    dose_start: 0.0
+    dose_end: 50.0
+    dose_filter_modify_signal: "rel_diff"
+    upsampling: -1  
+    mtf_reference: "falcon4EC_300kv"
+  pdb_filepath: "60S_aligned.pdb"
+  volume_shape: [512, 512, 512]
+  b_factor_scaling: 0.5
+  additional_b_factor: 0
+  pixel_spacing: 1.06
+  center_atoms: true
+  remove_hydrogens: true

@@ -1,0 +1,7 @@
+<!DOCTYPE ChimeraMarkerSet>
+<marker_set name="leopard_peaks">
+  <marker id="0" x="3850.0" y="721.0" z="0.0" radius="10.0" r="1" g="0" b="0"/>
+  <marker id="1" x="3514.0" y="220.0" z="0.0" radius="10.0" r="1" g="0" b="0"/>
+  <marker id="2" x="3521.0" y="230.0" z="0.0" radius="10.0" r="1" g="0" b="0"/>
+  <marker id="3" x="3518.0" y="224.0" z="0.0" radius="10.0" r="1" g="0" b="0"/>
+</marker_set>

@@ -1,0 +1,111 @@
+**/outputs/
+*.csv
+**/figures/
+*results*
+*.pdb
+*.mrc
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+yeastcell/Scaled_MIPs
+yeastcell/Templates
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+# Usually these files are written by PyInstaller after building an executable
+# to include date/time stamps etc.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Cython debug symbols
+cython_debug/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# pytype
+.pytype/
+
+# pyre
+.pyre/
+
+# Local settings
+*.local
+
+# Django related
+*.log
+staticfiles/
+media/
+
+# Flask instance folder
+instance/
+
+# FastAPI cache
+*.db
+
+# SQLite
+*.sqlite3
+
+# dotenv
+*.env
